@@ -1,0 +1,15 @@
+[receptors/1M17_ref.pdb ligand AQ4 atoms 29]
+center_x = 22.014
+center_y = 0.253
+center_z = 52.794
+size_x = 25.709
+size_y = 20.000
+size_z = 20.000
+
+[receptors/4EJN_ref.pdb ligand 0R4 atoms 43]
+center_x = 35.389
+center_y = 43.721
+center_z = 18.443
+size_x = 21.069
+size_y = 20.949
+size_z = 24.958

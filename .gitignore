@@ -1,0 +1,13 @@
+.vendor/
+.venv/
+.next/
+.npm-cache/
+node_modules/
+__pycache__/
+*.pyc
+data/
+web_jobs/
+results/
+docking_results*/
+server*.log
+session-test.txt

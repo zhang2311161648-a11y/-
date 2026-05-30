@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Anime wizard avatar">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#dff8ef"/>
+      <stop offset="1" stop-color="#86cdb9"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff0a8"/>
+      <stop offset="1" stop-color="#d69a45"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#bg)"/>
+  <circle cx="48" cy="45" r="29" fill="#f5cfb3"/>
+  <path d="M20 44c3-20 16-31 35-30 15 1 27 12 27 29-7-10-18-13-31-12-13 1-22 5-31 13Z" fill="url(#hair)"/>
+  <path d="M22 48c8-10 16-15 28-15 12 0 21 5 25 16-5-4-11-7-19-8 4 4 7 9 8 15-7-8-16-12-28-11-5 0-10 1-14 3Z" fill="#f6d56d"/>
+  <path d="M29 71c7 8 31 12 42 0l7 18H20l9-18Z" fill="#1b5b51"/>
+  <path d="M35 58c7 8 19 8 26 0" fill="none" stroke="#7a4b36" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="37" cy="48" r="3" fill="#222"/>
+  <circle cx="59" cy="48" r="3" fill="#222"/>
+  <path d="M42 65c3 2 9 2 12 0" fill="none" stroke="#9b5d47" stroke-width="2" stroke-linecap="round"/>
+  <path d="M18 34c4-17 17-26 33-27 12 0 23 6 28 16-14-9-33-7-61 11Z" fill="#f8e28f"/>
+  <path d="M26 84c9 5 35 7 48 0" fill="none" stroke="#0e5d4b" stroke-width="5" stroke-linecap="round"/>
+</svg>

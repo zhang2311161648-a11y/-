@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课题组分子对接平台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section id="loginView" class="login-view">
+    <form id="loginForm" class="card login-card">
+      <p class="eyebrow">Internal docking platform</p>
+      <h1>课题组分子对接平台</h1>
+      <label>账号<input id="loginUsername" required value="admin"></label>
+      <label>密码<input id="loginPassword" type="password" required value="admin123"></label>
+      <button>登录</button>
+      <p class="muted">默认管理员：admin / admin123。上线前必须更换密码。</p>
+    </form>
+  </section>
+
+  <main id="appView" class="app hidden">
+    <aside class="side">
+      <div class="card brand"><img class="avatar" src="/assets/hal-avatar.svg" alt="Hal avatar"><div><p>Docking Automation</p><h2>Hal's Docking paltform</h2></div></div>
+      <div class="card user"><strong id="currentUser">-</strong><span id="currentRole">-</span><button id="logoutButton">退出</button></div>
+      <nav>
+        <button class="nav active" data-view="jobsView">我的任务</button>
+        <button class="nav" data-view="newJobView">新建任务</button>
+        <button class="nav hidden" id="adminNav" data-view="adminView">用户管理</button>
+      </nav>
+      <div class="card note">真实 Vina 可用时自动调用；任务失败会在详情页显示错误原因。</div>
+      <section class="card workflow">
+        <h3>工作流程与目的</h3>
+        <article>
+          <img src="/assets/workflow-upload.svg" alt="上传蛋白">
+          <div><strong>上传蛋白</strong><span>识别水分子、原配体、杂离子和推荐 box。</span></div>
+        </article>
+        <article>
+          <img src="/assets/workflow-clean.svg" alt="清洗受体">
+          <div><strong>清洗受体</strong><span>删除水、原配体和非必要小分子，生成 clean receptor。</span></div>
+        </article>
+        <article>
+          <img src="/assets/workflow-dock.svg" alt="分子对接">
+          <div><strong>批量对接</strong><span>上传多个 ligand，后台调用 Vina 排队运行。</span></div>
+        </article>
+        <article>
+          <img src="/assets/workflow-result.svg" alt="结果下载">
+          <div><strong>下载结果</strong><span>输出最低结合能表格和 best binding pose。</span></div>
+        </article>
+      </section>
+    </aside>
+
+    <section class="main">
+      <header class="hero card">
+        <div>
+          <p class="eyebrow">Protein preprocessing + docking queue</p>
+          <h1>登录、上传、后台运行、下载结果</h1>
+          <p>用户文件按账号和任务隔离，支持 clean receptor、推荐 box、PyRx maximize 和多 ligand 对接。</p>
+        </div>
+      </header>
+
+      <section id="jobsView" class="panel card active">
+        <div class="head"><h2>我的任务</h2><button id="refreshJobs">刷新</button></div>
+        <div class="table"><table><thead><tr><th>任务</th><th>状态</th><th>阶段</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="jobsTable"></tbody></table></div>
+      </section>
+
+      <section id="newJobView" class="panel card">
+        <div class="head"><h2>新建任务</h2><p>上传 PDB -> 生成 clean receptor -> 上传多个 ligand -> 后台对接。</p></div>
+        <form id="proteinForm" class="form-row">
+          <label>蛋白 PDB<input name="protein" type="file" accept=".pdb,.ent" required></label>
+          <button>上传并分析</button>
+        </form>
+        <div id="analysisBlock" class="hidden">
+          <h3>结构分析</h3>
+          <div class="table"><table><tbody id="analysisTable"></tbody></table></div>
+          <div class="split">
+            <div><h3>建议</h3><ul id="suggestions"></ul></div>
+            <div class="checks">
+              <label><input type="checkbox" id="removeWaters" checked> 删除水分子</label>
+              <label><input type="checkbox" id="removeLigands" checked> 删除原配体</label>
+              <label><input type="checkbox" id="removeBuffers" checked> 删除缓冲液/溶剂</label>
+              <label><input type="checkbox" id="removeIons"> 删除杂离子</label>
+              <label><input type="checkbox" id="keepMetals" checked> 保留金属离子</label>
+              <button id="cleanButton" type="button">生成 clean receptor</button>
+            </div>
+          </div>
+        </div>
+        <form id="dockForm" class="hidden dock">
+          <h3>启动对接</h3>
+          <label>Ligand 文件，多选<input id="ligandFiles" type="file" accept=".mol2,.sdf,.pdb,.pdbqt" multiple required></label>
+          <div class="checks inline">
+            <label><input type="radio" name="boxMode" value="recommended" checked> 推荐 box</label>
+            <label><input type="radio" name="boxMode" value="maximize"> PyRx maximize</label>
+          </div>
+          <div class="box-grid">
+            <label>center_x<input id="centerX" type="number" step="0.001"></label>
+            <label>center_y<input id="centerY" type="number" step="0.001"></label>
+            <label>center_z<input id="centerZ" type="number" step="0.001"></label>
+            <label>size_x<input id="sizeX" type="number" step="0.001"></label>
+            <label>size_y<input id="sizeY" type="number" step="0.001"></label>
+            <label>size_z<input id="sizeZ" type="number" step="0.001"></label>
+          </div>
+          <button>提交后台对接任务</button>
+        </form>
+      </section>
+
+      <section id="detailView" class="panel card"><div class="head"><h2 id="detailTitle">任务详情</h2><button id="backToJobs">返回</button></div><div id="detailContent"></div></section>
+
+      <section id="adminView" class="panel card">
+        <h2>用户管理</h2>
+        <form id="createUserForm" class="admin-form">
+          <label>用户名<input id="newUsername" required></label>
+          <label>密码<input id="newPassword" type="password" minlength="8" required></label>
+          <label>角色<select id="newRole"><option value="user">user</option><option value="admin">admin</option></select></label>
+          <button>创建账号</button>
+        </form>
+        <div class="table"><table><thead><tr><th>用户名</th><th>角色</th><th>创建时间</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
